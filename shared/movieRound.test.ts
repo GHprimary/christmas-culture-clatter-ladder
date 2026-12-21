@@ -18,14 +18,14 @@ test("points drop as the picture zooms out and the ladder multiplies them", () =
   assert.equal(late?.play.byPlayer.p1?.points, Math.round(150 * 2));
 });
 
-test("a wrong guess is deducted, crossed off, and slides the ladder once when they recover", () => {
+test("a wrong guess is deducted, crossed off, and slides the ladder down one rung right away", () => {
   let play: PlayState = { ...emptyPlay(), questionStartedAt: 0, roster: ["p1"], standings: { p1: { score: 500, ladder: 2 } } };
   const wrong = applyGuessToQuestion(play, question, "p1", question.decoys[0]!, 500);
   assert.ok(wrong);
   play = wrong.play;
   assert.equal(play.byPlayer.p1?.correct, false);
   assert.equal(play.byPlayer.p1?.points, -200);
-  assert.equal(play.standings.p1?.ladder, 2);
+  assert.equal(play.standings.p1?.ladder, 1);
 
   const again = applyGuessToQuestion(play, question, "p1", question.decoys[0]!, 800);
   assert.equal(again, null);
@@ -33,8 +33,8 @@ test("a wrong guess is deducted, crossed off, and slides the ladder once when th
   const right = applyGuessToQuestion(play, question, "p1", question.correct, 2500);
   assert.ok(right);
   assert.equal(right.play.byPlayer.p1?.correct, true);
-  assert.equal(right.play.byPlayer.p1?.ladderDelta, -1);
-  assert.equal(right.play.standings.p1?.ladder, 1);
+  assert.equal(right.play.byPlayer.p1?.ladderDelta, 0);
+  assert.equal(right.play.standings.p1?.ladder, 2);
   // Movie Snapshot keeps zooming out to the full picture even after everyone is correct.
   assert.equal(right.finished, false);
 });

@@ -93,44 +93,58 @@ test("randomizer stays inside the catalogs", () => {
   assert.ok(spec.base.length > 0);
 });
 
-test("multiple wrong guesses on one question drop a player at most one rung (movie, song, finale)", () => {
+test("each wrong guess in one question drops a player one rung (movie, song, finale)", () => {
   const spec = { base: "snowman", headwear: "none", eyewear: "none", mustache: "none", grills: "none", outfit: "santa-suit" } as const;
   const player = { id: "player-aaaa-1", name: "Ann", spec: { ...spec }, joinedAt: 1 } as Player;
   const movie = MOVIE_ROUND.questions[0]!;
   const wrongMovie = answerChoices(movie).filter((c) => c !== movie.correct);
 
-  // Movie Snapshot: two wrong guesses, never correct, then the question ends.
+  // Movie Snapshot: two wrong guesses drop two rungs right away, and ending the question adds nothing.
   let play: PlayState = { ...emptyPlay(), questionStartedAt: 0, roster: [player.id], standings: { [player.id]: { score: 0, ladder: 3 } } };
   play = applyGuessToQuestion(play, movie, player.id, wrongMovie[0]!, 100)!.play;
+  assert.equal(play.standings[player.id]?.ladder, 2);
   play = applyGuessToQuestion(play, movie, player.id, wrongMovie[1]!, 4000)!.play;
-  assert.equal(play.standings[player.id]?.ladder, 3, "wrong guesses do not move the ladder during the question");
+  assert.equal(play.standings[player.id]?.ladder, 1, "two wrong guesses = down two rungs");
+  assert.equal(play.byPlayer[player.id]?.ladderDelta, -2);
   let state: RoomState = { ...emptyRoom(), players: [player], play, show: { scene: "question", slide: 0, round: 0 }, advancedAt: 0 };
   state = reduce(state, { type: "proceed" }, 60_000).state;
   assert.equal(state.show.scene, "reveal");
-  assert.equal(state.play.standings[player.id]?.ladder, 2, "only one rung down for the question");
+  assert.equal(state.play.standings[player.id]?.ladder, 1, "no extra drop when the question ends");
 
-  // Movie Snapshot: two wrong guesses, then correct -> still exactly one rung down.
+  // Movie Snapshot: two wrong guesses, then correct -> net down one.
   let play2: PlayState = { ...emptyPlay(), questionStartedAt: 0, roster: [player.id], standings: { [player.id]: { score: 0, ladder: 3 } } };
   play2 = applyGuessToQuestion(play2, movie, player.id, wrongMovie[0]!, 100)!.play;
   play2 = applyGuessToQuestion(play2, movie, player.id, wrongMovie[1]!, 4000)!.play;
   play2 = applyGuessToQuestion(play2, movie, player.id, movie.correct, 8000)!.play;
-  assert.equal(play2.standings[player.id]?.ladder, 2);
-  let state2: RoomState = { ...emptyRoom(), players: [player], play: play2, show: { scene: "question", slide: 0, round: 0 }, advancedAt: 0 };
-  state2 = reduce(state2, { type: "proceed" }, 60_000).state;
-  assert.equal(state2.play.standings[player.id]?.ladder, 2, "recovering does not add another drop");
+  assert.equal(play2.standings[player.id]?.ladder, 2, "two wrong then right = net -1");
+  assert.equal(play2.byPlayer[player.id]?.ladderDelta, -1);
+
+  // Floor at the bottom rung.
+  let low: PlayState = { ...emptyPlay(), questionStartedAt: 0, roster: [player.id], standings: { [player.id]: { score: 0, ladder: 1 } } };
+  low = applyGuessToQuestion(low, movie, player.id, wrongMovie[0]!, 100)!.play;
+  low = applyGuessToQuestion(low, movie, player.id, wrongMovie[1]!, 4000)!.play;
+  assert.equal(low.standings[player.id]?.ladder, 0);
+  low = applyGuessToQuestion(low, movie, player.id, movie.correct, 8000)!.play;
+  assert.equal(low.standings[player.id]?.ladder, 1);
 
   // Song Snippet and Finale: two wrong guesses, never correct, question ends by tick.
   for (const round of [1, 2]) {
     const start: PlayState = { ...emptyPlay(), questionStartedAt: 0, roster: [player.id], standings: { [player.id]: { score: 0, ladder: 3 } }, category: 0 };
-    const prompt = currentPrompt({ scene: "question", slide: 0, round }, start)!;
+    const show = { scene: "question" as const, slide: 0, round };
+    const prompt = currentPrompt(show, start)!;
     const wrongs = prompt.choices.filter((c) => c !== prompt.correct);
-    let p = applyPromptGuess(start, { scene: "question", slide: 0, round }, player.id, wrongs[0]!, 100)!.play;
-    p = applyPromptGuess(p, { scene: "question", slide: 0, round }, player.id, wrongs[1]!, 5000)!.play;
-    assert.equal(p.standings[player.id]?.ladder, 3);
-    let st: RoomState = { ...emptyRoom(), players: [player], play: p, show: { scene: "question", slide: 0, round }, advancedAt: 0 };
+    let p = applyPromptGuess(start, show, player.id, wrongs[0]!, 100)!.play;
+    p = applyPromptGuess(p, show, player.id, wrongs[1]!, 5000)!.play;
+    assert.equal(p.standings[player.id]?.ladder, 1, "round " + round + ": two wrong guesses = down two");
+    let st: RoomState = { ...emptyRoom(), players: [player], play: p, show, advancedAt: 0 };
     st = reduce(st, { type: "tick" }, 600_000).state;
     assert.equal(st.show.scene, "reveal");
-    assert.equal(st.play.standings[player.id]?.ladder, 2, `round ${round}: only one rung down`);
+    assert.equal(st.play.standings[player.id]?.ladder, 1, "round " + round + ": no extra drop at the end");
+    // Two wrong then right = net -1.
+    let q = applyPromptGuess(start, show, player.id, wrongs[0]!, 100)!.play;
+    q = applyPromptGuess(q, show, player.id, wrongs[1]!, 5000)!.play;
+    q = applyPromptGuess(q, show, player.id, prompt.correct, 9000)!.play;
+    assert.equal(q.standings[player.id]?.ladder, 2, "round " + round + ": two wrong then right = net -1");
   }
 });
 

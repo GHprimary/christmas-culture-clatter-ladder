@@ -48,7 +48,7 @@ export function AnswerBoard({ players, play }: { players: Player[]; play: PlaySt
               {kind === "correct" && (play.byPlayer[player.id]?.points ?? 0) !== 0 && (
                 <em>+{play.byPlayer[player.id]?.points}</em>
               )}
-              {delta !== 0 && <i className={delta > 0 ? "up" : "down"}>{delta > 0 ? "▲" : "▼"}</i>}
+              {delta !== 0 && <i className={delta > 0 ? "up" : "down"}>{delta > 0 ? "▲" : "▼"}{Math.abs(delta) > 1 ? Math.abs(delta) : ""}</i>}
               <span className="answer-time">{time == null ? (tried ? "—" : "No answer") : seconds(time)}</span>
             </li>
           );

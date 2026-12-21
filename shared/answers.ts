@@ -5,7 +5,7 @@ export interface GameRules {
   lockoutMs: number;
   wrongPenalty: number;
   ladder: number[];
-  /** First-try correct climbs one rung. Any miss before the right answer slides down one rung, once. */
+  /** Each wrong guess slides down one rung right away. A correct answer climbs one rung. */
   ladderRule: "clean-climb-or-slide" | "none";
 }
 
@@ -21,7 +21,8 @@ export interface AnswerAttempt {
   guesses: Guess[];
   correct: boolean;
   points: number;
-  ladderDelta: -1 | 0 | 1;
+  /** Net ladder movement for this question (can be -2, -3, ... with several wrong guesses). */
+  ladderDelta: number;
   /** Server time when this player may tap again. Null when they are free to answer. */
   lockedUntil: number | null;
 }
@@ -79,24 +80,23 @@ export function applyAnswer(input: {
   const correct = choice === correctChoice;
   let points = 0;
   let nextLadder = standing.ladder;
-  let ladderDelta: -1 | 0 | 1 = 0;
+  let ladderDelta = 0;
   let lockedUntil: number | null = null;
 
   if (!correct) {
     points = -Math.round(GAME_RULES.wrongPenalty * multiplier);
     lockedUntil = mode === "one-shot" ? null : now + GAME_RULES.lockoutMs;
+    if (GAME_RULES.ladderRule === "clean-climb-or-slide") {
+      // Every wrong guess slides the player down one rung right away.
+      nextLadder = Math.max(0, standing.ladder - 1);
+      ladderDelta = prev.ladderDelta + (nextLadder - standing.ladder);
+    }
   } else {
     points = Math.round(pointsIfCorrect * multiplier);
     if (GAME_RULES.ladderRule === "clean-climb-or-slide") {
-      if (prev.guesses.length === 0) {
-        const climbed = Math.min(ladder.length - 1, standing.ladder + 1);
-        ladderDelta = climbed === standing.ladder ? 0 : 1;
-        nextLadder = climbed;
-      } else {
-        const dropped = Math.max(0, standing.ladder - 1);
-        ladderDelta = dropped === standing.ladder ? 0 : -1;
-        nextLadder = dropped;
-      }
+      // A correct answer climbs one rung, even after earlier misses.
+      nextLadder = Math.min(ladder.length - 1, standing.ladder + 1);
+      ladderDelta = prev.ladderDelta + (nextLadder - standing.ladder);
     }
   }
 
@@ -105,7 +105,7 @@ export function applyAnswer(input: {
       guesses: [...prev.guesses, { choice, at: now, correct }],
       correct,
       points: prev.points + points,
-      ladderDelta: correct ? ladderDelta : prev.ladderDelta,
+      ladderDelta,
       lockedUntil,
     },
     standing: { score: standing.score + points, ladder: nextLadder },

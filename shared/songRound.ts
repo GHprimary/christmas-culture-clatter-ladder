@@ -80,9 +80,11 @@ export function slideUnsolved(play: PlayState): PlayState {
   for (const id of play.roster) {
     const attempt = byPlayer[id];
     if (attempt?.correct) continue;
+    // Wrong guesses already slid the player down when they were made.
+    if (attempt && attempt.guesses.length > 0) continue;
     const standing = standings[id] ?? { score: 0, ladder: 0 };
     const ladder = Math.max(0, standing.ladder - 1);
-    const ladderDelta: -1 | 0 | 1 = ladder === standing.ladder ? 0 : -1;
+    const ladderDelta = (attempt?.ladderDelta ?? 0) + (ladder - standing.ladder);
     standings[id] = { ...standing, ladder };
     byPlayer[id] = {
       ...(attempt ?? blankAttempt()),

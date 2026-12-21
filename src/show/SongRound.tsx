@@ -145,7 +145,7 @@ export function ResultRow({ players, play }: { players: Player[]; play: PlayStat
             <strong>{player.name}</strong>
             <span>{(result?.points ?? 0) > 0 ? `+${result?.points}` : result?.points}</span>
             <span className={delta < 0 ? "down" : delta > 0 ? "up" : ""}>
-              {delta > 0 ? "▲" : delta < 0 ? "▼" : ""} {multiplier}×
+              {delta > 0 ? "▲" : delta < 0 ? "▼" : ""}{Math.abs(delta) > 1 ? Math.abs(delta) : ""} {multiplier}×
             </span>
           </li>
         );

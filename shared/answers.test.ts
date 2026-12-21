@@ -19,7 +19,7 @@ test("a wrong answer deducts points and freezes the player for the configured lo
   assert.ok(result);
   assert.equal(result.attempt.points, -150);
   assert.equal(result.attempt.lockedUntil, 3000);
-  assert.equal(result.standing.ladder, 1);
+  assert.equal(result.standing.ladder, 0, "a wrong guess slides down one rung right away");
   assert.equal(isLocked(result.attempt, 2999), true);
   assert.equal(isLocked(result.attempt, 3000), false);
 
@@ -68,8 +68,8 @@ test("after the lockout a new guess is allowed and a repeat stays crossed out", 
   assert.ok(right);
   assert.equal(right.attempt.correct, true);
   assert.equal(right.attempt.lockedUntil, null);
-  assert.equal(right.attempt.ladderDelta, -1);
-  assert.equal(right.standing.ladder, 1);
+  assert.equal(right.attempt.ladderDelta, 0, "down one for the miss, up one for the correct answer");
+  assert.equal(right.standing.ladder, 2);
 });
 
 test("one-shot answers stop after the first tap and skip the lockout", () => {
