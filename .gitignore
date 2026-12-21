@@ -1,0 +1,16 @@
+*-backup*/
+*.bak
+*.log
+.DS_Store
+.dev.vars
+.rooms/
+.wrangler
+blob-report
+dist
+head-work/
+node_modules
+playwright-report
+server.log
+test-results
+tunnel.log
+verify-shots/

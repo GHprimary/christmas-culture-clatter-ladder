@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="208" viewBox="0 0 180 208">
+  <rect width="180" height="208" fill="#071433"/>
+  <g>
+    <polygon points="45,0 90,26 45,52" fill="#1a4488"/>
+    <polygon points="45,0 0,26 45,52" fill="#14366e"/>
+    <polygon points="45,52 90,26 90,78" fill="#10284f"/>
+    <polygon points="45,52 0,26 0,78" fill="#1c4c96"/>
+    <polygon points="45,52 90,78 45,104" fill="#163a78"/>
+    <polygon points="45,52 0,78 45,104" fill="#0e2248"/>
+    <polygon points="135,0 180,26 135,52" fill="#122c58"/>
+    <polygon points="135,0 90,26 135,52" fill="#1e509c"/>
+    <polygon points="135,52 180,26 180,78" fill="#183e82"/>
+    <polygon points="135,52 90,26 90,78" fill="#0c2044"/>
+    <polygon points="135,52 180,78 135,104" fill="#214f9e"/>
+    <polygon points="135,52 90,78 135,104" fill="#132e60"/>
+    <polygon points="45,104 90,130 45,156" fill="#16386f"/>
+    <polygon points="45,104 0,130 45,156" fill="#1b4a94"/>
+    <polygon points="45,156 90,130 90,182" fill="#102648"/>
+    <polygon points="45,156 0,130 0,182" fill="#1a427f"/>
+    <polygon points="45,156 90,182 45,208" fill="#132c5c"/>
+    <polygon points="45,156 0,182 45,208" fill="#2458aa"/>
+    <polygon points="135,104 180,130 135,156" fill="#1c4a90"/>
+    <polygon points="135,104 90,130 135,156" fill="#0e244c"/>
+    <polygon points="135,156 180,130 180,182" fill="#143268"/>
+    <polygon points="135,156 90,130 90,182" fill="#1e4e9a"/>
+    <polygon points="135,156 180,182 135,208" fill="#10284f"/>
+    <polygon points="135,156 90,182 135,208" fill="#183872"/>
+  </g>
+  <g fill="none" stroke="#8eb7ff" stroke-opacity="0.18" stroke-width="1">
+    <path d="M45 0 L90 26 L45 52 L0 26 Z"/>
+    <path d="M135 0 L180 26 L135 52 L90 26 Z"/>
+    <path d="M45 104 L90 130 L45 156 L0 130 Z"/>
+    <path d="M135 104 L180 130 L135 156 L90 130 Z"/>
+  </g>
+</svg>

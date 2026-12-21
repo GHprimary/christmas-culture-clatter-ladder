@@ -1,0 +1,78 @@
+{
+  "id": "song-snippet",
+  "title": "Round 2: Song Snippet",
+  "titleReadMs": 17800,
+  "pauseMs": 3000,
+  "graceMs": 4000,
+  "gracePoints": 120,
+  "celebrateSeconds": 5,
+  "missSlide": true,
+  "clips": [
+    {
+      "label": "1",
+      "seconds": 0.5,
+      "points": 1000
+    },
+    {
+      "label": "2",
+      "seconds": 1.5,
+      "points": 700
+    },
+    {
+      "label": "3",
+      "seconds": 3,
+      "points": 450
+    },
+    {
+      "label": "4",
+      "seconds": 5.7,
+      "points": 250
+    }
+  ],
+  "songs": [
+    {
+      "id": "deck",
+      "audio": "/songs/deck-the-halls.mp3",
+      "start": 0,
+      "correct": "Deck the Halls",
+      "decoys": [
+        "Rockin' Around the Christmas Tree",
+        "Holly Jolly Christmas",
+        "Sleigh Ride"
+      ]
+    },
+    {
+      "id": "bell-rock",
+      "audio": "/songs/jingle-bell-rock.mp3",
+      "start": 0,
+      "correct": "Jingle Bell Rock",
+      "decoys": [
+        "Last Christmas",
+        "Let It Snow",
+        "Winter Wonderland"
+      ]
+    },
+    {
+      "id": "all-i-want",
+      "audio": "/songs/all-i-want.mp3",
+      "start": 0,
+      "correct": "All I Want for Christmas Is You",
+      "decoys": [
+        "Jingle Bells",
+        "Silent Night",
+        "White Christmas"
+      ]
+    },
+    {
+      "id": "feliz",
+      "audio": "/songs/feliz-navidad.mp3",
+      "start": 0,
+      "correct": "Feliz Navidad",
+      "decoys": [
+        "Rudolph the Red-Nosed Reindeer",
+        "Frosty the Snowman",
+        "The Christmas Song"
+      ]
+    }
+  ]
+}

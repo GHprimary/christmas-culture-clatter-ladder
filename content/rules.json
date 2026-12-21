@@ -1,0 +1,6 @@
+{
+  "lockoutMs": 2000,
+  "wrongPenalty": 100,
+  "ladder": [1, 1.5, 2, 3, 4, 5],
+  "ladderRule": "clean-climb-or-slide"
+}

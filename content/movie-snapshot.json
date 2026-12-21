@@ -1,0 +1,100 @@
+{
+  "id": "movie-snapshot",
+  "title": "Round 1: Movie Snapshot",
+  "zoomSteps": 4,
+  "stepMs": 3000,
+  "graceMs": 4000,
+  "titleReadMs": 16800,
+  "pointsByStep": [
+    1000,
+    700,
+    400,
+    150
+  ],
+  "questions": [
+    {
+      "id": "polar-express",
+      "image": "/questions/polar-express.jpg",
+      "focus": {
+        "x": 0.85,
+        "y": 0.65
+      },
+      "correct": "The Polar Express",
+      "decoys": [
+        "The Santa Clause",
+        "Elf",
+        "Jingle All the Way"
+      ]
+    },
+    {
+      "id": "grinch",
+      "image": "/questions/grinch.jpg",
+      "focus": {
+        "x": 0.27,
+        "y": 0.1
+      },
+      "correct": "How the Grinch Stole Christmas",
+      "decoys": [
+        "Elf",
+        "Fred Claus",
+        "The Santa Clause"
+      ]
+    },
+    {
+      "id": "arthur",
+      "image": "/questions/arthur-christmas.jpg",
+      "focus": {
+        "x": 0.58,
+        "y": 0.58
+      },
+      "correct": "Arthur Christmas",
+      "decoys": [
+        "Klaus",
+        "The Polar Express",
+        "Elf"
+      ]
+    },
+    {
+      "id": "home-alone-2",
+      "image": "/questions/home-alone-2.jpg",
+      "focus": {
+        "x": 0.18,
+        "y": 0.36
+      },
+      "correct": "Home Alone 2: Lost in New York",
+      "decoys": [
+        "Home Alone",
+        "Jingle All the Way",
+        "Miracle on 34th Street"
+      ]
+    },
+    {
+      "id": "vacation",
+      "image": "/questions/christmas-vacation.jpg",
+      "focus": {
+        "x": 0.93,
+        "y": 0.88
+      },
+      "correct": "National Lampoon's Christmas Vacation",
+      "decoys": [
+        "Christmas with the Kranks",
+        "Four Christmases",
+        "Home Alone"
+      ]
+    },
+    {
+      "id": "frosty",
+      "image": "/questions/frosty.jpg",
+      "focus": {
+        "x": 0.36,
+        "y": 0.14
+      },
+      "correct": "Frosty the Snowman",
+      "decoys": [
+        "Rudolph the Red-Nosed Reindeer",
+        "Santa Claus Is Comin' to Town",
+        "A Charlie Brown Christmas"
+      ]
+    }
+  ]
+}

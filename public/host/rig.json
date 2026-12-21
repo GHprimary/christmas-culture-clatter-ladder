@@ -1,0 +1,63 @@
+{
+ "image_size": [
+  1182,
+  1611
+ ],
+ "body_size": [
+  1246,
+  1611
+ ],
+ "note": "head/mouth/eye layers are on the 1182x1611 source canvas; body.png is 64 px wider (finished fingertips)",
+ "mouth_canvas": [
+  380,
+  300
+ ],
+ "mouth_offset": [
+  326,
+  370
+ ],
+ "mouth_anchor": [
+  516,
+  470
+ ],
+ "mouth_rotation_deg": 9.0,
+ "head_pivot": [
+  530,
+  690
+ ],
+ "eyes_offset": [
+  0,
+  0
+ ],
+ "layers": [
+  "base/body.png",
+  "base/head-nomouth.png",
+  "eyes/blink-*.png (full size, on head)",
+  "mouths/<shape>.png at mouth_offset (on head)"
+ ],
+ "shapes": {
+  "X": "closed",
+  "A": "closed",
+  "B": "open",
+  "C": "open",
+  "D": "open",
+  "E": "open",
+  "F": "open",
+  "G": "open",
+  "H": "open"
+ },
+ "eye_boxes": {
+  "L": [
+   342,
+   261,
+   103,
+   109
+  ],
+  "R": [
+   509,
+   277,
+   108,
+   109
+  ]
+ }
+}

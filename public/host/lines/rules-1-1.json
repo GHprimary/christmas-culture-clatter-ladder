@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "soundFile": "/workspace/christmas-culture-clatter-ladder/head-work/voice/rules-1-1.wav",
+    "duration": 2.25
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.10, "value": "X" },
+    { "start": 0.10, "end": 0.18, "value": "A" },
+    { "start": 0.18, "end": 0.24, "value": "E" },
+    { "start": 0.24, "end": 0.30, "value": "B" },
+    { "start": 0.30, "end": 0.38, "value": "A" },
+    { "start": 0.38, "end": 0.51, "value": "E" },
+    { "start": 0.51, "end": 0.93, "value": "B" },
+    { "start": 0.93, "end": 1.07, "value": "C" },
+    { "start": 1.07, "end": 1.28, "value": "B" },
+    { "start": 1.28, "end": 1.42, "value": "C" },
+    { "start": 1.42, "end": 1.49, "value": "B" },
+    { "start": 1.49, "end": 1.57, "value": "A" },
+    { "start": 1.57, "end": 1.64, "value": "H" },
+    { "start": 1.64, "end": 1.77, "value": "C" },
+    { "start": 1.77, "end": 1.98, "value": "B" },
+    { "start": 1.98, "end": 2.25, "value": "X" }
+  ]
+}

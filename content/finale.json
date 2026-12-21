@@ -1,0 +1,186 @@
+{
+  "id": "finale",
+  "title": "The Finale",
+  "titleReadMs": 18000,
+  "answerMode": "retry",
+  "questionMs": 20000,
+  "pointsAtStart": 1000,
+  "pointsAtEnd": 150,
+  "questionsPerCategory": 5,
+  "openMs": 2800,
+  "categories": [
+    {
+      "id": "history",
+      "name": "Christmas History",
+      "questions": [
+        {
+          "text": "Which country started the tradition of the Christmas tree?",
+          "answers": [
+            "Germany",
+            "England",
+            "Norway",
+            "France"
+          ],
+          "correct": 0
+        },
+        {
+          "text": "Rudolph the Red-Nosed Reindeer was first created for what?",
+          "answers": [
+            "A department store giveaway booklet",
+            "A movie",
+            "A radio show",
+            "A newspaper comic"
+          ],
+          "correct": 0
+        },
+        {
+          "text": "What was the first song ever played in outer space?",
+          "answers": [
+            "Jingle Bells",
+            "Silent Night",
+            "White Christmas",
+            "Deck the Halls"
+          ],
+          "correct": 0
+        },
+        {
+          "text": "In the poem 'A Visit from St. Nicholas', how many reindeer pull Santa's sleigh?",
+          "answers": [
+            "Eight",
+            "Six",
+            "Nine",
+            "Twelve"
+          ],
+          "correct": 0
+        },
+        {
+          "text": "On what date is Christmas Day celebrated?",
+          "answers": [
+            "December 25",
+            "December 24",
+            "January 1",
+            "December 26"
+          ],
+          "correct": 0
+        }
+      ]
+    },
+    {
+      "id": "actors",
+      "name": "Actors",
+      "questions": [
+        {
+          "text": "Who played Buddy in Elf?",
+          "answers": [
+            "Will Ferrell",
+            "Jim Carrey",
+            "Adam Sandler",
+            "Vince Vaughn"
+          ],
+          "correct": 0
+        },
+        {
+          "text": "Who played Kevin in Home Alone?",
+          "answers": [
+            "Macaulay Culkin",
+            "Elijah Wood",
+            "Jonathan Taylor Thomas",
+            "Haley Joel Osment"
+          ],
+          "correct": 0
+        },
+        {
+          "text": "Who played the Grinch in the 2000 live-action movie?",
+          "answers": [
+            "Jim Carrey",
+            "Robin Williams",
+            "Eddie Murphy",
+            "Steve Martin"
+          ],
+          "correct": 0
+        },
+        {
+          "text": "Who played Clark Griswold in 'National Lampoon's Christmas Vacation'?",
+          "answers": [
+            "Chevy Chase",
+            "Bill Murray",
+            "Steve Martin",
+            "Dan Aykroyd"
+          ],
+          "correct": 0
+        },
+        {
+          "text": "Who played Scott Calvin (Santa) in 'The Santa Clause'?",
+          "answers": [
+            "Tim Allen",
+            "Tom Hanks",
+            "Robin Williams",
+            "Bill Murray"
+          ],
+          "correct": 0
+        }
+      ]
+    },
+    {
+      "id": "emoji",
+      "name": "Emoji Blitz",
+      "questions": [
+        {
+          "text": "✈️👨‍👩‍👧‍👦➖👦🪤",
+          "prompt": "Name that movie!",
+          "answers": [
+            "Home Alone",
+            "Jingle All the Way",
+            "The Santa Clause",
+            "A Christmas Story"
+          ],
+          "correct": 0
+        },
+        {
+          "text": "💡🔌🐿️🦃",
+          "prompt": "Name that movie!",
+          "answers": [
+            "National Lampoon's Christmas Vacation",
+            "Elf",
+            "Four Christmases",
+            "Deck the Halls"
+          ],
+          "correct": 0
+        },
+        {
+          "text": "🐈🍝🚜👵🎁",
+          "prompt": "Name that movie!",
+          "answers": [
+            "A Garfield Christmas",
+            "A Charlie Brown Christmas",
+            "Frosty the Snowman",
+            "How the Grinch Stole Christmas"
+          ],
+          "correct": 0
+        },
+        {
+          "text": "⛄🎩🥕✨",
+          "prompt": "Name that movie!",
+          "answers": [
+            "Frosty the Snowman",
+            "Elf",
+            "The Polar Express",
+            "Jack Frost"
+          ],
+          "correct": 0
+        },
+        {
+          "text": "🎄🐈💡🔥",
+          "prompt": "Name that movie!",
+          "answers": [
+            "National Lampoon's Christmas Vacation",
+            "Home Alone",
+            "Elf",
+            "The Santa Clause"
+          ],
+          "correct": 0
+        }
+      ]
+    }
+  ]
+}
