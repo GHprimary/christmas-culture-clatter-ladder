@@ -73,7 +73,7 @@ export function snapshotOf(state: RoomState): ServerMsg {
 function enterShow(state: RoomState, show: ShowState, now: number): RoomState {
   let play = state.play;
   // Leaving a question (time up, everyone done, or host Skip/Next): settle the ladder once.
-  // Wrong guesses never move the ladder by themselves, so nobody drops more than one rung per question.
+  // Each wrong guess already dropped the player one rung when it was made.
   if (state.show.scene === "question" && show.scene !== "question") play = slideUnsolved(play);
   play = preparePlay(play, state.players.map((player) => player.id), state.show, show, now);
   if (state.show.scene === "vote" && show.scene === "open" && play.category == null) {
