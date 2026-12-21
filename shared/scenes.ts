@@ -28,14 +28,14 @@ export type SlideBlock = { kind: "line"; text: string } | { kind: "steps"; text:
 
 export const INSTRUCTION_SLIDES: SlideBlock[][] = [
   [
-    { kind: "line", text: "Answer each question on your phone." },
+    { kind: "line", text: "First, you're going to answer each question on your phone." },
     { kind: "line", text: "The question or task will display on the big screen." },
     { kind: "line", text: "Correct answers move you 1 rung up the Christmas ladder—each step gives you a higher multiplier as you climb." },
   ],
   [
-    { kind: "line", text: "Get a question wrong and you only move down 1 rung." },
+    { kind: "line", text: "Got a question wrong? You're going to move down one rung on the Christmas ladder." },
     { kind: "line", text: "Most points at the end of the game wins!" },
-    { kind: "line", text: "Keep answering until you get it right—a wrong guess delays your next attempt." },
+    { kind: "line", text: "Keep answering until you get it right. A wrong guess delays your next attempt. This is important." },
   ],
 ];
 

@@ -27,13 +27,14 @@ const introCues = introFile.mouthCues as MouthCue[];
 export const INTRO_LINE: HostLine = {
   audioUrl: "/host/audio/robert-intro.mp3",
   mouthCues: introCues,
-  caption: "Welcome, welcome, WELCOME to the stage!",
+  caption: "Welcome, welcome, come in!",
   phrases: [
-    { at: 0, text: "Welcome, welcome, WELCOME to the stage!" },
-    { at: 3.1, text: "I'm your host, Robert Cane III!" },
-    { at: 6.2, text: "Tonight, you'll climb the Christmas ladder all the way to the star!" },
-    { at: 10.6, text: "Answer right, and answer fast, and those points will skyrocket!" },
-    { at: 14.5, text: "Is everybody ready? Let's play!" },
+    { at: 0, text: "Welcome, welcome, come in!" },
+    { at: 2.3, text: "My name is Robert Cane III, and I am your host." },
+    { at: 7.1, text: "Tonight, you will climb the Christmas ladder all the way to the star!" },
+    { at: 12.4, text: "Answer correctly and answer quickly!" },
+    { at: 15.2, text: "Those points will skyrocket if you do just that!" },
+    { at: 18.6, text: "Is everybody ready? Let's begin!" },
   ],
 };
 
@@ -42,11 +43,11 @@ export const INTRODUCE_LINE: HostLine = {
 };
 
 export const EXPLAIN_LINE: HostLine = {
-  caption: "Alright folks, gather round! Allow me to explain how this whole show works!",
+  caption: "Alrighty folks, gather round. Allow me to explain how this show works!",
 };
 
 export const WINNER_LINE: HostLine = {
-  caption: "WHAT A SHOW! Give a huge round of applause for our champion!",
+  caption: "What a show, what a show! Give a huge round of applause for your champion!",
 };
 
 export const LECTERN_LINES: HostLine[] = [INTRO_LINE, EXPLAIN_LINE];

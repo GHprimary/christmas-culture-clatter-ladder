@@ -1,26 +1,32 @@
 {
   "metadata": {
-    "soundFile": "/workspace/christmas-culture-clatter-ladder/head-work/voice/rules-0-1.wav",
-    "duration": 2.70
+    "soundFile": "/workspace/christmas-culture-clatter-ladder/public/host/lines/rules-0-1.rh.wav",
+    "duration": 4.27
   },
   "mouthCues": [
-    { "start": 0.00, "end": 0.13, "value": "X" },
-    { "start": 0.13, "end": 0.24, "value": "B" },
-    { "start": 0.24, "end": 0.31, "value": "F" },
-    { "start": 0.31, "end": 0.38, "value": "C" },
-    { "start": 0.38, "end": 0.52, "value": "B" },
-    { "start": 0.52, "end": 0.59, "value": "C" },
-    { "start": 0.59, "end": 0.66, "value": "E" },
-    { "start": 0.66, "end": 0.73, "value": "B" },
-    { "start": 0.73, "end": 0.94, "value": "C" },
-    { "start": 0.94, "end": 1.29, "value": "B" },
-    { "start": 1.29, "end": 1.37, "value": "A" },
-    { "start": 1.37, "end": 1.53, "value": "H" },
-    { "start": 1.53, "end": 1.60, "value": "C" },
-    { "start": 1.60, "end": 1.67, "value": "D" },
-    { "start": 1.67, "end": 1.74, "value": "C" },
-    { "start": 1.74, "end": 1.82, "value": "A" },
-    { "start": 1.82, "end": 2.42, "value": "B" },
-    { "start": 2.42, "end": 2.70, "value": "X" }
+    { "start": 0.00, "end": 0.16, "value": "X" },
+    { "start": 0.16, "end": 0.23, "value": "B" },
+    { "start": 0.23, "end": 0.36, "value": "C" },
+    { "start": 0.36, "end": 0.43, "value": "B" },
+    { "start": 0.43, "end": 0.50, "value": "F" },
+    { "start": 0.50, "end": 0.57, "value": "C" },
+    { "start": 0.57, "end": 0.71, "value": "B" },
+    { "start": 0.71, "end": 0.92, "value": "C" },
+    { "start": 0.92, "end": 1.06, "value": "E" },
+    { "start": 1.06, "end": 1.32, "value": "F" },
+    { "start": 1.32, "end": 1.37, "value": "E" },
+    { "start": 1.37, "end": 1.55, "value": "C" },
+    { "start": 1.55, "end": 2.17, "value": "B" },
+    { "start": 2.17, "end": 2.24, "value": "C" },
+    { "start": 2.24, "end": 2.44, "value": "B" },
+    { "start": 2.44, "end": 2.52, "value": "A" },
+    { "start": 2.52, "end": 2.69, "value": "H" },
+    { "start": 2.69, "end": 2.83, "value": "C" },
+    { "start": 2.83, "end": 2.97, "value": "B" },
+    { "start": 2.97, "end": 3.04, "value": "D" },
+    { "start": 3.04, "end": 3.11, "value": "C" },
+    { "start": 3.11, "end": 3.19, "value": "A" },
+    { "start": 3.19, "end": 4.07, "value": "B" },
+    { "start": 4.07, "end": 4.27, "value": "X" }
   ]
 }

@@ -8,31 +8,34 @@ import { HostSpeaker, useOptionalLine, type HostLine } from "./HostSpeaker";
 
 const ROUND_SPOKEN: HostLine[] = [
   {
-    caption: "Round one — Movie Snapshot! A famous Christmas movie scene starts zoomed way in. Tap the movie title on your phone as fast as you can!",
+    caption: "Round one, Movie Snapshot! A famous Christmas movie scene starts zoomed way in. As the camera pulls back, tap the right movie on your phone as fast as you can!",
     phrases: [
-      { at: 0, text: "Round one! Movie Snapshot!" },
-      { at: 2.3, text: "A famous Christmas movie scene starts zoomed way in!" },
-      { at: 6.4, text: "As the camera pulls back, tap the right movie on your phone as fast as you can!" },
-      { at: 11.4, text: "The quicker you nail it, the bigger your points! Let's roll!" },
+      { at: 0, text: "Round one, Movie Snapshot!" },
+      { at: 3.0, text: "A famous Christmas movie scene starts zoomed way in!" },
+      { at: 7.9, text: "As the camera pulls back, tap the right movie on your phone as fast as you can!" },
+      { at: 14.0, text: "The quicker you nail the movie, the bigger your points go!" },
+      { at: 18.6, text: "Let's roll!" },
     ],
   },
   {
-    caption: "Round two — Song Snippet! You'll hear four clips of a classic Christmas song, starting with just half a second and getting longer each time. Tap the song title the instant you recognize it!",
+    caption: "Round two, Song Snippet! All you're going to do is hear four clips of classic Christmas music, starting with just half a second, then longer and longer until the song becomes obvious!",
     phrases: [
-      { at: 0, text: "Round two! Song Snippet! Listen up, everybody!" },
-      { at: 3.4, text: "You'll hear four clips of a classic Christmas song — starting with just half a second, then longer and longer!" },
-      { at: 11.3, text: "Tap the song title on your phone the instant you recognize it!" },
-      { at: 15.0, text: "Ears open — let's hear it!" },
+      { at: 0, text: "Round two, Song Snippet!" },
+      { at: 3.4, text: "Round two: all you're going to do is hear four clips of classic Christmas music!" },
+      { at: 11.0, text: "Starting with just half a second, then longer and longer until the song becomes obvious!" },
+      { at: 18.3, text: "Tap the song title on your phone the instant you recognize it!" },
+      { at: 23.0, text: "The quicker you answer, the more points you get!" },
     ],
   },
   {
-    caption: "THE FINALE! Vote on your phone to pick a mystery Christmas suitcase, then answer five rapid-fire trivia questions. Answer until you get the correct answer, and answering incorrectly delays your next attempt!",
+    caption: "It is time for the finale! First, vote on your phone to pick a category out of those three mystery Christmas suitcases. Then it's rapid-fire five trivia questions!",
     phrases: [
-      { at: 0, text: "It is time for THE FINALE!" },
-      { at: 2.5, text: "First, vote on your phone to pick one of three mystery Christmas suitcases!" },
-      { at: 6.8, text: "Then it's five rapid-fire trivia questions!" },
-      { at: 9.9, text: "Answer until you get the correct answer, and answering incorrectly delays your next attempt!" },
-      { at: 14.7, text: "Climb that ladder and take home the crown!" },
+      { at: 0, text: "It is time for the finale!" },
+      { at: 4.1, text: "First, vote on your phone to pick a category out of those three mystery Christmas suitcases!" },
+      { at: 10.8, text: "Then, it's rapid-fire five trivia questions!" },
+      { at: 14.9, text: "Answer until you get the correct answer." },
+      { at: 17.9, text: "An answer correctly delays your next attempt, and you still move down a rung." },
+      { at: 23.9, text: "Climb the ladder and take home the crown!" },
     ],
   },
 ];

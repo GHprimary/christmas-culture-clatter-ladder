@@ -4,8 +4,8 @@ import type { Player } from "../../shared/room";
 import { CharacterView } from "../character/CharacterView";
 import { HostSpeaker, useOptionalLine, type HostLine } from "./HostSpeaker";
 
-const LADDER_LOOK: HostLine = { caption: "Whoa, look at that Christmas ladder! Everybody's climbing up!" };
-const LADDER_PRETTY: HostLine = { caption: "Oh, would you look at those high climbers! Eyes on the star!" };
+const LADDER_LOOK: HostLine = { caption: "It's time for our ladder check-in! Look at that Christmas ladder! Everyone's climbing up, and we are shaking up!" };
+const LADDER_PRETTY: HostLine = { caption: "Would you look at how high those climbers have gotten! Their eyes are on the star! This is great!" };
 
 function rungOf(play: PlayState, id: string): number {
   return Math.max(0, Math.min(GAME_RULES.ladder.length - 1, play.standings[id]?.ladder ?? 0));
